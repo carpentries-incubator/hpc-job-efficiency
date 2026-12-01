@@ -82,6 +82,11 @@ perf-report mpirun -- ./build/raytracer_float4 -width=2263 -height=2263 -spp=512
 
 While the test jobs are running, let's look into the relationship between computer hardware architecture and performance.
 
+::: instructor
+## TODO: Better filler for the waiting time while the jobs run
+
+The jobs take about half an hour or 15 minutes, so there is a gap between submitting them and looking at the reports. At the moment, the hardware architecture content fills that time. If it moves into a new episode, we need a replacement activity that fits into the waiting time and does not depend on the results.
+:::
 
 ```{r si, child="files/05_overview_common_architecture.Rmd"}
 ```
@@ -90,7 +95,20 @@ While the test jobs are running, let's look into the relationship between comput
 
 Going back to the directory where you submitted your jobs, you will find the Performance Report output next to the regular Slurm logs. For each job there are two files, an `.html` and a `.txt` version. Their names follow the pattern `<executable>_<number of processes>p_<number of nodes>n_<date>_<time>`, for example `raytracer_8p_1n_2025-12-16_09-53.html`.
 
-The `.txt` file can be read directly on the cluster, but the `.html` version has the better-rendered visualizations. Copy the `.html` files of both jobs to your local machine, so you can open them in a web browser such as Google Chrome. Open the downloaded files in your browser. Open the reports of both jobs, each in its own browser tab. Unless mentioned otherwise, we look at the report of Job 1 (`raytracer`) in the following sections. Job 2 (`raytracer_float4`) comes into play when we compare the two.
+The `.txt` file can be read directly on the cluster, but the `.html` version has the better-rendered visualizations. To open it, we copy the `.html` files to our local machine.
+
+1. Open a **new terminal on your local machine**, not the one where you are logged in to the cluster. Run the copy command from there, since it pulls the files from the cluster to the computer you run it on.
+2. Copy the reports of both jobs with `scp`, using the directory where you see the files:
+
+~~~bash
+scp "<username>@<cluster>:<path-to-job-directory>/raytracer*.html" .
+~~~
+
+   The `.` at the end means "copy into the current directory". The quotes make sure the `*` is expanded on the cluster, so this copies the reports of both jobs, `raytracer_...html` and `raytracer_float4_...html`. To copy a single file, use its full name instead of the `*`.
+
+3. Open the downloaded `.html` files in a web browser such as Google Chrome, each report in its own tab.
+
+Unless mentioned otherwise, we look at the report of Job 1 (`raytracer`) in the following sections. Job 2 (`raytracer_float4`) comes into play when we compare the two.
 
 As a first step, to go beyond a wall-time analysis, we employ the measurement tool to produce a general overview of our applications behavior.
 Here, we typically try to answer questions like:
@@ -105,10 +123,10 @@ At the top of the report, you find a summary of the job and the system it ran on
 
 ![](fig/linaro-new/job-meta.png){alt='Linaro perf-report job meta data'}
 
+- **Command**: The command that was used to launch the application, including its arguments.
 - **Allocated resources**: In our case $96$ cores and $1$ TiB of memory, since we requested the whole node with `--exclusive`, even though the application only uses $8$ of those cores.
 - **System architecture**: Details about the hardware the job ran on, e.g. the processor model.
 - **Runtime**: How long it took to run the workload.
-- **Command**: The command that was used to launch the application, including its arguments.
 
 This gives you a first understanding of the resources you requested, and a reminder of which application and which settings produced this report. That is especially useful when you compare several reports side by side.
 
@@ -164,8 +182,8 @@ The **Threads** section tells us how the threads of our job spent their time and
 
 | Metric | Job 1 | What it measures |
 |---|---|---|
-| Computation | $66\%$ | Share of time the worker threads spend computing, rather than waiting in locks and synchronization |
-| Synchronization | $33\%$ | Share of time the worker threads spend waiting in locks and synchronization primitives |
+| Computation | $66\%$ | Share of time the worker threads spend on actual work such as floating point operations and memory access |
+| Synchronization | $33\%$ | Share of time the worker threads spend waiting in synchronization primitives, e.g. locks or barriers, if one thread or process has to wait for another  |
 | Physical core utilization | $16.7\%$ | Percentage of the physical cores that are actively used by threads |
 | System load | $9.4\%$ | Number of active (running or runnable) threads as a percentage of the physical cores in the node |
 
@@ -173,7 +191,7 @@ The **Threads** section tells us how the threads of our job spent their time and
 
 These two values add up to $100\%$ and describe what the threads do with their time. Here, about two thirds of the time goes to actual computation, and one third to waiting.
 
-- **When computation is high**, the threads are mostly busy. The next step is the CPU breakdown: is that time spent well on floating point operations, or are the cores mostly waiting for memory accesses?
+- **When computation is high**, the threads are mostly busy. The next step is the CPU breakdown: is that time spent well on useful floating point operations, or are the cores doing redundant calculations or mostly waiting for memory accesses?
 - **When synchronization is high**, the threads are waiting on each other, so the cores are not doing useful work. This is the place to look for load imbalance, lock contention, or too much communication.
 
 ### Physical core utilization and system load
@@ -181,7 +199,7 @@ These two values add up to $100\%$ and describe what the threads do with their t
 Both values compare our job to the size of the node, so they are low whenever we use only a part of it. This is expected here: $8$ threads on a node with $96$ cores is only a small fraction of the node, which fits with both values being far below $100\%$.
 
 - **Physical core utilization** counts only threads that are actively consuming CPU time at the same moment. Helper threads that mostly sleep are not shown. A value **above** $100\%$ means more threads are running than there are physical cores, so hyper-threading is in use. Since SMT is off here, we should never see this.
-- **System load** counts running *and* runnable threads, which includes system processes and daemons, not only our application. A value **above** $100\%$ points to hyper-threading, oversubscribed cores, or other processes taking CPU time away from the job. A value **consistently below** $100\%$ means the job does not take full advantage of the CPU resources of the node.
+- **System load** counts threads that are running on a core right now  *and* threads that are ready to run but waiting for a free core. It includes system processes and daemons, not only our application. A value **above** $100\%$ points to hyper-threading, oversubscribed cores, or other processes taking CPU time away from the job. A value **consistently below** $100\%$ means the job does not take full advantage of the CPU resources of the node.
 
 :::: challenge
 ## Exercise: Where do you look next?
@@ -194,7 +212,7 @@ For each of the following Threads readings, decide what the finding suggests and
 4. Computation $66\%$, synchronization $33\%$, with physical core utilization and system load both below $20\%$ on a node where the job uses only a small part of the cores (like our Job 1)
 
 ::: solution
-1. The threads are busy and the node is well filled. Nothing is wrong with the threading itself, so continue with the **CPU breakdown**: is the time spent on floating point operations, or are the cores waiting for memory accesses?
+1. The threads are busy and the node is well filled. Nothing is wrong with the threading itself, so continue with the **CPU breakdown**.
 2. The threads spend most of their time waiting, not working. Look at **load balance** between threads and processes, and at the **MPI section** for communication that holds the processes up.
 3. More threads are runnable than there are physical cores, which points to oversubscription. Without SMT it cannot be hyper-threading, so check for a **mismatch between the number of MPI processes or OpenMP threads and the resources requested from Slurm**, or for other processes on the node taking CPU time.
 4. Both values compare the job to the size of the whole node, so they are low simply because we use only a small part of it. This is not a problem of the code itself. Check whether the job can use **more of the allocated cores**, or whether it should **request fewer**. The computation share still sends us to the **CPU breakdown**.
@@ -225,6 +243,7 @@ The main reason is the vectorized operations: one instruction now processes seve
 :::
 ::::
 
+::: spoiler
 
 ![](fig/linaro-new/cpu-affinity.png){alt=''}
 
@@ -235,6 +254,7 @@ The **Thread Affinity** section shows how the threads of our job are pinned to t
 - **Migration opportunity** ($1.00$): the mean number of cores a thread may use. On a node without SMT, $1$ is the value we want, since a thread cannot be moved to another core.
 
 This section is of minor importance for our job. The version of Performance Reports we use also has a bug in the thread affinity measurement, so treat these values with caution.
+:::
 
 ::: callout
 ## You do not need to be an expert to read this report
@@ -271,6 +291,14 @@ Our job uses very little memory, yet the CPU section showed that most of its tim
 :::
 ::::
 
+::: callout
+## Take the suggestions with a pinch of salt
+
+The report gives suggestions, but it does not know your application. For each one, check whether it applies to your case. The suggestions of the Memory section, for example, did not matter for our job. Others are very useful, like the hint to look at vectorization, which led to a clear speedup in Job 2.
+
+If you know what is happening in your application, the report becomes much more useful, because you can tell which suggestions to follow.
+:::
+
 ### Energy
 
 ![](fig/linaro-new/energy.png){alt=''}
@@ -294,14 +322,6 @@ The example application has mostly independent MPI processes, where only initial
 ![](fig/linaro-new/misc-io.png){alt=''}
 The I/O block summarizes measurements of interactions with the local file systems.
 Here, no I/O operations are affecting the applications performance at all.
-
-::: callout
-## Take the suggestions with a pinch of salt
-
-The report gives suggestions, but it does not know your application. For each one, check whether it applies to your case. The suggestions of the Memory section, for example, did not matter for our job. Others are very useful, like the hint to look at vectorization, which led to a clear speedup in Job 2.
-
-If you know what is happening in your application, the report becomes much more useful, because you can tell which suggestions to follow.
-:::
 
 ```{r si, child="files/05_overview_common_end.Rmd"}
 ```
