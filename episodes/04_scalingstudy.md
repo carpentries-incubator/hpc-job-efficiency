@@ -560,6 +560,9 @@ speedup when using two parallel processes.
 
 :::
 
+To analyze the scaling results, we will use a Python script to generate plots.
+In the following section, we will demonstrate how to download and run the script on the cluster.
+
 ## Download Python Script From GitHub
 
 One of the simplest ways to download files from the command line is to use
@@ -818,7 +821,7 @@ Note that `display` requires ImageMagick to be available on the cluster.
 :::
 
 :::::::::::::::::::::::::: discussion
-# Discussion: Why Does Parallel Efficiency Decrease?
+# Why Does Parallel Efficiency Decrease?
 Adding more computational resources does not always make our application run faster.
 What are some possible reasons why speedup and parallel efficiency may decrease
 as we increase the number of parallel processes or threads?
@@ -918,7 +921,7 @@ speedup cannot exceed a factor of $100$ under the assumptions of this model.
 :::::::::::
 
 :::::::::::::::::::::::::: discussion
-# Discussion: When Should We Stop Adding MPI Processes?
+# When Should We Stop Adding MPI Processes?
 Discuss your previous results and decide on a reasonable working point for the Raytracer.
 
 - At what number of MPI processes do additional resources provide diminishing returns?
@@ -928,8 +931,7 @@ Discuss your previous results and decide on a reasonable working point for the R
   resource utilization, and expected queue waiting times?
 ::::::::::::::::::::::::::::
 
-:::::::::::::::::::::::::: instructor
-# When should we stop adding MPI processes?
+:::::::::::::::::::::::::: solution
 The learners should realize that there is a point of diminishing returns when adding
 more parallel processes. Where exactly to draw the line is debatable and depends
 on the application and the available resources.
