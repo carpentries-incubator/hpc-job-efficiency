@@ -932,7 +932,7 @@ Discuss your previous results and decide on a reasonable working point for the R
 ::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::: solution
-The learners should realize that there is a point of diminishing returns when adding
+The objective is to realize that there is a point of diminishing returns when adding
 more parallel processes. Where exactly to draw the line is debatable and depends
 on the application and the available resources.
 
