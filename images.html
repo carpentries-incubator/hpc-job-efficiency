@@ -410,54 +410,93 @@
 <hr class="half-width"></section><section id="04_scalingstudy"><h2 class="section-heading"><a href="04_scalingstudy.html">Scaling Study</a></h2>
 <hr class="half-width">
 <h3 id="04_scalingstudy-figure-1">Figure 1</h3>
-<p aria-hidden="true">Image 1 of 1: ‘Sketched execution times for a perfectly and a 98% parallelized application. Doubling the number of parallel processors halves the execution time for the perfectly parallelized example, and a little bit less for the 98% parallelized version.’</p>
-<figure><img src="fig/sketch_scaling.svg" alt="Sketched execution times for a perfectly and a 98% parallelized application. Doubling the number of parallel processors halves the execution time for the perfectly parallelized example, and a little bit less for the 98% parallelized version." class="figure mx-auto d-block"><div class="figcaption">Sketched execution times for a perfectly and a
-98% parallelized application. Doubling the number of parallel processors
-halves the execution time for the perfectly parallelized example, and a
-little bit less for the 98% parallelized version.</div>
+<p aria-hidden="true">Image 1 of 1: ‘Understanding Parallel Scaling: Strong Scaling vs. Weak Scaling’</p>
+<figure><img src="fig/scaling-plots/scaling_problem_diagram.svg" alt="Understanding Parallel Scaling: Strong Scaling vs. Weak Scaling" class="figure mx-auto d-block"><div class="figcaption">Understanding Parallel Scaling: Strong vs. Weak
+Scaling</div>
 </figure><hr>
 <h3 id="04_scalingstudy-figure-2">Figure 2</h3>
+<p aria-hidden="true">Image 1 of 1: ‘Sketched execution times for a perfectly parallelized application and a 98% parallelizable application. When the number of parallel processes is doubled, execution time is halved in the perfectly parallel case, while the 98% parallelizable application achieves a slightly smaller reduction.’</p>
+<figure><img src="fig/scaling-plots/sketch_scaling_linear.svg" alt="Sketched execution times for a perfectly parallelized application and a 98% parallelizable application. When the number of parallel processes is doubled, execution time is halved in the perfectly parallel case, while the 98% parallelizable application achieves a slightly smaller reduction." class="figure mx-auto d-block"><div class="figcaption">Sketched execution times for a perfectly
+parallelized application and a 98% parallelizable application. When the
+number of parallel processes is doubled, execution time is halved in the
+perfectly parallel case, while the 98% parallelizable application
+achieves a slightly smaller reduction.</div>
+</figure><hr>
+<h3 id="04_scalingstudy-figure-3">Figure 3</h3>
+<p aria-hidden="true">Image 1 of 1: ‘Sketched execution times for a perfectly parallelized application and a 98% parallelizable application. When the number of parallel processes is doubled, execution time is halved in the perfectly parallel case, while the 98% parallelizable application achieves a slightly smaller reduction.’</p>
+<figure><img src="fig/scaling-plots/sketch_scaling_log2.svg" alt="Sketched execution times for a perfectly parallelized application and a 98% parallelizable application. When the number of parallel processes is doubled, execution time is halved in the perfectly parallel case, while the 98% parallelizable application achieves a slightly smaller reduction." class="figure mx-auto d-block"><div class="figcaption">Sketched execution times for a perfectly
+parallelized application and a 98% parallelizable application. When the
+number of parallel processes is doubled, execution time is halved in the
+perfectly parallel case, while the 98% parallelizable application
+achieves a slightly smaller reduction.</div>
+</figure><hr>
+<h3 id="04_scalingstudy-figure-4">Figure 4</h3>
 <p aria-hidden="true">Image 1 of 1: ‘Sketched speedup for a perfectly and 98% parallelized application. Doubling the number of parallel processors makes the perfectly parallel application twice as fast. The 98% parallelized application does not speed up at the same rate.’</p>
-<figure><img src="fig/sketch_speedup.svg" alt="Sketched speedup for a perfectly and 98% parallelized application. Doubling the number of parallel processors makes the perfectly parallel application twice as fast. The 98% parallelized application does not speed up at the same rate." class="figure mx-auto d-block"><div class="figcaption">Sketched speedup for a perfectly and 98%
+<figure><img src="fig/scaling-plots/sketch_speedup_linear.svg" alt="Sketched speedup for a perfectly and 98% parallelized application. Doubling the number of parallel processors makes the perfectly parallel application twice as fast. The 98% parallelized application does not speed up at the same rate." class="figure mx-auto d-block"><div class="figcaption">Sketched speedup for a perfectly and 98%
 parallelized application. Doubling the number of parallel processors
 makes the perfectly parallel application twice as fast. The 98%
 parallelized application does not speed up at the same rate.</div>
 </figure><hr>
-<h3 id="04_scalingstudy-figure-3">Figure 3</h3>
-<p aria-hidden="true">Image 1 of 1: ‘Sketched efficiency for a perfectly and 98% parallelized application. For the perfectly scaling case, each additional parallel process contributes well to solving the calculations faster. For the 98% parallelized application, adding more parallel processes has diminishing returns.’</p>
-<figure><img src="fig/sketch_efficiency.svg" alt="Sketched efficiency for a perfectly and 98% parallelized application. For the perfectly scaling case, each additional parallel process contributes well to solving the calculations faster. For the 98% parallelized application, adding more parallel processes has diminishing returns." class="figure mx-auto d-block"><div class="figcaption">Sketched efficiency for a perfectly and 98%
-parallelized application. For the perfectly scaling case, each
-additional parallel process contributes well to solving the calculations
-faster. For the 98% parallelized application, adding more parallel
-processes has diminishing returns.</div>
-</figure><hr>
-<h3 id="04_scalingstudy-figure-4">Figure 4</h3>
-<p aria-hidden="true">Image 1 of 1: ‘Speedup and efficiency of strong scaling example’</p>
-<figure><img src="fig/strong_scaling.png" alt="Speedup and efficiency of strong scaling example" class="figure mx-auto d-block"><div class="figcaption">Speedup and efficiency of strong scaling
-example</div>
-</figure><hr>
 <h3 id="04_scalingstudy-figure-5">Figure 5</h3>
-<p aria-hidden="true">Image 1 of 1: ‘The model behind Amdahls Law: Assume an application consists of serial sections, e.g. reading from a file, and parallelizable sections, e.g. calculations in a loop. Both fractions add up to the whole program, i.e. $s + p = 1$. Here, Speedup through parallelization is inherently limited by only speeding up the parallel sections.’</p>
-<figure><img src="fig/amdahl_model.drawio.png" alt="The model behind Amdahls Law: Assume an application consists of serial sections, e.g. reading from a file, and parallelizable sections, e.g. calculations in a loop. Both fractions add up to the whole program, i.e. $s + p = 1$. Here, Speedup through parallelization is inherently limited by only speeding up the parallel sections." class="figure mx-auto d-block"><div class="figcaption">The model behind Amdahls Law: Assume an
-application consists of serial sections, e.g. reading from a file, and
-parallelizable sections, e.g. calculations in a loop. Both fractions add
-up to the whole program, i.e. <span class="math inline">\(s + p =
-1\)</span>. Here, Speedup through parallelization is inherently limited
-by only speeding up the parallel sections.</div>
+<p aria-hidden="true">Image 1 of 1: ‘Sketched speedup for a perfectly and 98% parallelized application. Doubling the number of parallel processors makes the perfectly parallel application twice as fast. The 98% parallelized application does not speed up at the same rate.’</p>
+<figure><img src="fig/scaling-plots/sketch_speedup_log2.svg" alt="Sketched speedup for a perfectly and 98% parallelized application. Doubling the number of parallel processors makes the perfectly parallel application twice as fast. The 98% parallelized application does not speed up at the same rate." class="figure mx-auto d-block"><div class="figcaption">Sketched speedup for a perfectly and 98%
+parallelized application. Doubling the number of parallel processors
+makes the perfectly parallel application twice as fast. The 98%
+parallelized application does not speed up at the same rate.</div>
 </figure><hr>
 <h3 id="04_scalingstudy-figure-6">Figure 6</h3>
-<p aria-hidden="true">Image 1 of 1: ‘Three snowmen in 800x800 with 128 samples per pixel’</p>
-<figure><img src="fig/spp128.png" alt="Three snowmen in 800x800 with 128 samples per pixel" class="figure mx-auto d-block"><div class="figcaption">Figure 1: Three snowmen in 800x800 with 128
-samples per pixel</div>
+<p aria-hidden="true">Image 1 of 1: ‘Sketched efficiency for a perfectly scaling application and an application with 98% parallelizable work. The perfectly scaling application maintains 100% efficiency as the number of parallel processes increases, while the efficiency of the 98% parallelizable application gradually decreases.’</p>
+<figure><img src="fig/scaling-plots/sketch_efficiency_linear.svg" alt="Sketched efficiency for a perfectly scaling application and an application with 98% parallelizable work. The perfectly scaling application maintains 100% efficiency as the number of parallel processes increases, while the efficiency of the 98% parallelizable application gradually decreases." class="figure mx-auto d-block"><div class="figcaption">Sketched efficiency for a perfectly scaling
+application and an application with 98% parallelizable work. The
+perfectly scaling application maintains 100% efficiency as the number of
+parallel processes increases, while the efficiency of the 98%
+parallelizable application gradually decreases.</div>
 </figure><hr>
 <h3 id="04_scalingstudy-figure-7">Figure 7</h3>
-<p aria-hidden="true">Image 1 of 1: ‘Three snowmen in 800x800 with 8192 samples per pixel’</p>
-<figure><img src="fig/spp8192.png" alt="Three snowmen in 800x800 with 8192 samples per pixel" class="figure mx-auto d-block"><div class="figcaption">Figure 2: Three snowmen in 800x800 with 8192
-samples per pixel</div>
+<p aria-hidden="true">Image 1 of 1: ‘Sketched efficiency for a perfectly scaling application and an application with 98% parallelizable work. The perfectly scaling application maintains 100% efficiency as the number of parallel processes increases, while the efficiency of the 98% parallelizable application gradually decreases.’</p>
+<figure><img src="fig/scaling-plots/sketch_efficiency_log2.svg" alt="Sketched efficiency for a perfectly scaling application and an application with 98% parallelizable work. The perfectly scaling application maintains 100% efficiency as the number of parallel processes increases, while the efficiency of the 98% parallelizable application gradually decreases." class="figure mx-auto d-block"><div class="figcaption">Sketched efficiency for a perfectly scaling
+application and an application with 98% parallelizable work. The
+perfectly scaling application maintains 100% efficiency as the number of
+parallel processes increases, while the efficiency of the 98%
+parallelizable application gradually decreases.</div>
 </figure><hr>
 <h3 id="04_scalingstudy-figure-8">Figure 8</h3>
-<p aria-hidden="true">Image 1 of 1: ‘Speedup and efficiency of weak scaling example’</p>
-<figure><img src="fig/weak_scaling.png" alt="Speedup and efficiency of weak scaling example" class="figure mx-auto d-block"><div class="figcaption">Speedup and efficiency of weak scaling
+<p aria-hidden="true">Image 1 of 1: ‘Speedup and parallel efficiency as functions of the number of MPI processes in a strong-scaling study’</p>
+<figure><img src="fig/scaling-plots/strong.png" alt="Speedup and parallel efficiency as functions of the number of MPI processes in a strong-scaling study" class="figure mx-auto d-block"><div class="figcaption">Speedup and parallel efficiency as functions of
+the number of MPI processes in a strong-scaling study</div>
+</figure><hr>
+<h3 id="04_scalingstudy-figure-9">Figure 9</h3>
+<p aria-hidden="true">Image 1 of 1: ‘Speedup and parallel efficiency as functions of the number of MPI processes in a strong-scaling study’</p>
+<figure><img src="fig/scaling-plots/strong_log2.png" alt="Speedup and parallel efficiency as functions of the number of MPI processes in a strong-scaling study" class="figure mx-auto d-block"><div class="figcaption">Speedup and parallel efficiency as functions of
+the number of MPI processes in a strong-scaling study</div>
+</figure><hr>
+<h3 id="04_scalingstudy-figure-10">Figure 10</h3>
+<p aria-hidden="true">Image 1 of 1: ‘The model behind Amdahl's Law: An application consists of serial sections, such as initialization, and parallelizable sections, such as calculations in a loop. Both fractions add up to the entire program, i.e., s + p = 1. Speedup through parallelization is inherently limited because only the parallelizable fraction can be accelerated.’</p>
+<figure><img src="fig/scaling-plots/amdahl_model.drawio.png" alt="The model behind Amdahl's Law: An application consists of serial sections, such as initialization, and parallelizable sections, such as calculations in a loop. Both fractions add up to the entire program, i.e., s + p = 1. Speedup through parallelization is inherently limited because only the parallelizable fraction can be accelerated." class="figure mx-auto d-block"><div class="figcaption">The model behind Amdahl’s Law: An application
+consists of serial sections, such as initialization, and parallelizable
+sections, such as calculations in a loop. Both fractions add up to the
+entire program, i.e., s + p = 1. Speedup through parallelization is
+inherently limited because only the parallelizable fraction can be
+accelerated.</div>
+</figure><hr>
+<h3 id="04_scalingstudy-figure-11">Figure 11</h3>
+<p aria-hidden="true">Image 1 of 1: ‘Three snowmen rendered at 800 x 800 with 128 samples per pixel’</p>
+<figure><img src="fig/scaling-plots/spp128.png" alt="Three snowmen rendered at 800 x 800 with 128 samples per pixel" class="figure mx-auto d-block"><div class="figcaption">Figure 1: Three snowmen rendered at 800 x 800
+with 128 samples per pixel</div>
+</figure><hr>
+<h3 id="04_scalingstudy-figure-12">Figure 12</h3>
+<p aria-hidden="true">Image 1 of 1: ‘Three snowmen rendered at 800 x 800 with 8192 samples per pixel’</p>
+<figure><img src="fig/scaling-plots/spp8192.png" alt="Three snowmen rendered at 800 x 800 with 8192 samples per pixel" class="figure mx-auto d-block"><div class="figcaption">Figure 2: Three snowmen rendered at 800 x 800
+with 8192 samples per pixel</div>
+</figure><hr>
+<h3 id="04_scalingstudy-figure-13">Figure 13</h3>
+<p aria-hidden="true">Image 1 of 1: ‘Speedup and efficiency of weak-scaling example’</p>
+<figure><img src="fig/scaling-plots/weak.png" alt="Speedup and efficiency of weak-scaling example" class="figure mx-auto d-block"><div class="figcaption">Speedup and efficiency of weak-scaling
+example</div>
+</figure><hr>
+<h3 id="04_scalingstudy-figure-14">Figure 14</h3>
+<p aria-hidden="true">Image 1 of 1: ‘Speedup and efficiency of weak-scaling example’</p>
+<figure><img src="fig/scaling-plots/weak_log2.png" alt="Speedup and efficiency of weak-scaling example" class="figure mx-auto d-block"><div class="figcaption">Speedup and efficiency of weak-scaling
 example</div>
 </figure><hr></section><section id="05_overview_ClusterCockpit"><h2 class="section-heading"><a href="05_overview_ClusterCockpit.html">Performance Overview</a></h2>
 <hr class="half-width">
@@ -568,8 +607,8 @@ see a list of the jobs associated to your account.</div>
   "url": "https://stderr-enst.github.io/jobefficiency/images.html",
   "identifier": "https://stderr-enst.github.io/jobefficiency/images.html",
   "dateCreated": "2025-03-28",
-  "dateModified": "2026-12-01",
-  "datePublished": "2026-12-01"
+  "dateModified": "2026-12-07",
+  "datePublished": "2026-12-07"
 }
 
   </script><script>
