@@ -3,7 +3,7 @@ site: sandpaper::sandpaper_site
 ---
 
 :::::: callout
-🚧 Under Construction 🚧
+### :construction: Under Construction :construction:
 
 This course is still being constructed---please be patient.
 
