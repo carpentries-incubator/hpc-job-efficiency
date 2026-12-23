@@ -1276,7 +1276,7 @@ workload efficiently, without requesting more computational resources than neces
 # Automating Scaling Studies
 If you find yourself running similar measurements repeatedly, you may be interested
 in an automated approach. For example, you can create
-[reproducible HPC workflows using JUBE](https://carpentries-incubator.github.io/hpc-workflows-jube/).
+[reproducible HPC workflows using JUBE][JUBE].
 :::
 
 So far, we have focused on basic metrics such as wall-clock time. In the next episode,

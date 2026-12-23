@@ -179,7 +179,7 @@ Now that you have an idea of how big your cluster is, you can start to make info
 
 ::: challenge
 
-`sinfo` can show a lot more information on the nodes and partitions of your cluster. Check out the [documentation](https://slurm.schedmd.com/sinfo.html#OPT_Format) and experiment with additional output options.
+`sinfo` can show a lot more information on the nodes and partitions of your cluster. Check out the [documentation][sinfo-output-format] and experiment with additional output options.
 Try to find a single command that will shows for each command the number of allocated and idle nodes and CPU cores.
 
 :::
