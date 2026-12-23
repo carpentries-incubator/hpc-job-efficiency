@@ -1,9 +1,10 @@
 # [HPC.NRW](https://hpc.dh.nrw/) Job Efficiency Guide
-A HPC carpentry-like lesson about assessing job efficiency
-and interpreting the results.
-Pre-alpha, WIP.
+A HPC carpentry-like lesson about assessing **job efficiency** and interpreting the results.
 
-View the [rendered version of the lesson here](https://stderr-enst.github.io/jobefficiency/).
+**Pre-alpha**  
+**:construction: WIP :construction:**
+
+View the [rendered version of the lesson here](https://carpentries-incubator.github.io/hpc-job-efficiency/).
 
 ## Contributing
 We are following the [iterative backward design](https://carpentries.github.io/lesson-development-training) as described in the carpentries' collaborative lesson development training.
