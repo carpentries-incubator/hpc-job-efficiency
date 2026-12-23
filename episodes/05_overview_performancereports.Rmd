@@ -21,7 +21,7 @@ Be aware of site-specific setups, e.g. limiting access to performance counters, 
 ::: callout
 ## The performance measurement tool
 
-[*Linaro Forge Performance Reports*](https://docs.linaroforge.com/25.0.4/html/forge/performance_reports/index.html): A commercial sampling-based profiler providing a single page performance overview of your job. Access to licenses required.
+[*Linaro Forge Performance Reports*][linaro-perf-reports]: A commercial sampling-based profiler providing a single page performance overview of your job. Access to licenses required.
 
 Look at your cluster documentation or talk to your HPC support staff.
 If something covered in this episode isn't available or looks different on your cluster, check your cluster documentation or ask your HPC support staff.
