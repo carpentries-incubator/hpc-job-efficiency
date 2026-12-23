@@ -7,6 +7,9 @@ site/*
 .Rhistory
 .Rapp.history
 
+# MacOS system files
+.DS_Store
+
 # Session Data files
 .RData
 
