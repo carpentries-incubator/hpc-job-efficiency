@@ -74,7 +74,7 @@ Not all metrics discussed in this episode may be configured on every cluster —
 ::: callout
 ## The performance measurement tool
 
-[*ClusterCockpit*](https://clustercockpit.org/): A job monitoring service available on many clusters in NRW. Sampled measurements of the application are stored and visualized in a timeline for each job. It needs to be centrally provided by your HPC administration team and may not be available to you!
+[*ClusterCockpit*][clustercockpit]: A job monitoring service available on many clusters in NRW. Sampled measurements of the application are stored and visualized in a timeline for each job. It needs to be centrally provided by your HPC administration team and may not be available to you!
 
 This tool may require access to performance counters, sometimes granted by requesting `--exclusive`, but it really depends on the system.
 If something covered in this episode isn't available or looks different on your cluster, check your cluster documentation or ask your HPC support staff.

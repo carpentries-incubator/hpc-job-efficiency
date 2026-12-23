@@ -71,7 +71,7 @@ Then we can ask about the efficiency of the job.
 `seff` is an optional SLURM tool for more convenient access to `saact`. It does not come standard with every SLURM installation.
 Your particular HPC system may or may not provide it. Check for it's availability on your login nodes, or consult your cluster documentation or support staff.
 
-Other third party alternatives, e.g. [reportseff](https://github.com/troycomi/reportseff/), can be installed with default user permissions.
+Other third party alternatives, e.g. [reportseff][reportseff], can be installed with default user permissions.
 
 :::::::::::
 

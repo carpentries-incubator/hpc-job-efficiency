@@ -73,7 +73,7 @@ Selftest should help to answer "Is the course for me?", i.e. prerequisites shoul
 
 You will need access to an HPC cluster to run the examples in this lesson.
 Discuss how to find out where to apply for access as a researcher (in general, in EU, in Germany, in NRW?).
-To learn how to access and use a compute cluster, refer to the [Using High-Performance Computing Systems](https://hpc-carpentry.github.io/hpc-intro/) lessons.
+To learn how to access and use a compute cluster, refer to the [Using High-Performance Computing Systems][hpc-intro] lessons.
 
 - Executive summary of typical HPC workflow? Or refer to other HPCC courses that cover this
 - "HPC etiquette"
@@ -358,4 +358,4 @@ We will repeatedly use this application in different configurations throughout t
 
 ## Acknowledgements
 
-Course created in context of [HPC.NRW](https://hpc.dh.nrw/).
+Course created in context of [HPC.NRW][HPC.NRW].
